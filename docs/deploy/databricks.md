@@ -41,7 +41,7 @@ Git é a fonte de verdade; o Bundle sincroniza arquivos de workspace, com
 `source_code_path` na raiz para fornecer `app.yaml`, `requirements.txt` e
 `src/`. O App propõe `PYTHONPATH=src`; o smoke não importa o core. A spec 003
 deve validar disponibilização/import do core nos Apps e Jobs que o usam, o
-diretório de execução, dependências e inicialização reais antes de considerá-los
+diretório de execução, porta atribuída, dependências e inicialização reais antes de considerá-los
 funcionais. O runtime remoto e acesso às dependências ainda não foram testados.
 O lock uv cobre desenvolvimento local; o App usa `requirements.txt` e sua
 resolução transitiva é responsabilidade do runtime, a validar. Nunca
