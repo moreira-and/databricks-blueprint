@@ -1,0 +1,7 @@
+command:
+  - streamlit
+  - run
+  - src/frontend/app.py
+env:
+  - name: PYTHONPATH
+    value: src

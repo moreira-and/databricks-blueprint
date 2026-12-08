@@ -1,0 +1,24 @@
+bundle:
+  name: databricks-blueprint
+  databricks_cli_version: ">= 1.30.0, <= 1.30.0"
+
+include:
+  - resources/*.yml
+
+sync:
+  exclude:
+    - .github/**
+    - .specify/**
+    - docs/**
+    - specs/**
+    - tests/**
+    - "*.md"
+    - "*.lock"
+    - pyproject.toml
+
+targets:
+  dev:
+    mode: development
+    default: true
+    workspace:
+      profile: blueprint-dev
