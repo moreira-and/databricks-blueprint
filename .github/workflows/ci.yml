@@ -18,6 +18,10 @@ jobs:
       - uses: astral-sh/setup-uv@v6.7.0
         with:
           version: "0.13.13"
+      - uses: databricks/setup-cli@620aee09311f8d604b1436beb841f69ec84b4474
+        with:
+          version: "1.30.0"
+      - run: databricks bundle schema > /dev/null
       - run: uv sync --locked
       - run: uv run ruff check src jobs tests
       - run: uv run mypy src jobs tests
