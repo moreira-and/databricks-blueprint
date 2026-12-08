@@ -1,0 +1,6 @@
+resources:
+  apps:
+    frontend:
+      name: blueprint-frontend
+      description: Fundação Streamlit do databricks-blueprint
+      source_code_path: ../

@@ -1,0 +1,13 @@
+resources:
+  jobs:
+    smoke:
+      name: blueprint-smoke
+      tasks:
+        - task_key: smoke
+          environment_key: default
+          spark_python_task:
+            python_file: ../jobs/smoke.py
+      environments:
+        - environment_key: default
+          spec:
+            client: "2"
