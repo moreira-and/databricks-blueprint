@@ -2,11 +2,17 @@ resources:
   jobs:
     smoke:
       name: blueprint-smoke
+      tags:
+        owner: admins
+        environment: bundle-target
+      permissions:
+        - level: CAN_MANAGE
+          group_name: ${var.admin_group}
       tasks:
         - task_key: smoke
           environment_key: default
           spark_python_task:
-            python_file: ../jobs/smoke.py
+            python_file: ../../jobs/smoke.py
       environments:
         - environment_key: default
           spec:

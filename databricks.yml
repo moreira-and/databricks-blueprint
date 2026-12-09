@@ -2,8 +2,31 @@ bundle:
   name: databricks-blueprint
   databricks_cli_version: ">= 1.30.0, <= 1.30.0"
 
+run_as:
+  user_name: moreira-and@outlook.com
+
+variables:
+  workspace_host:
+    description: Databricks workspace URL
+    default: https://dbc-6e44e93c-4e29.cloud.databricks.com
+  admin_group:
+    description: Group allowed to manage bundle resources
+    default: admins
+  catalog:
+    description: Catalog selected by the adopting workload
+    default: main
+  schema:
+    description: Schema selected by the adopting workload
+    default: default
+  deployment_identity:
+    description: Service principal used for deployment
+    default: deploy-service-principal
+  execution_identity:
+    description: Service principal used for workload execution
+    default: execution-service-principal
+
 include:
-  - resources/*.yml
+  - resources/**/*.yml
 
 sync:
   exclude:
@@ -21,4 +44,15 @@ targets:
     mode: development
     default: true
     workspace:
-      profile: blueprint-dev
+      profile: DEFAULT
+      host: https://dbc-6e44e93c-4e29.cloud.databricks.com
+  staging:
+    mode: production
+    workspace:
+      profile: DEFAULT
+      host: https://dbc-6e44e93c-4e29.cloud.databricks.com
+  prod:
+    mode: production
+    workspace:
+      profile: DEFAULT
+      host: https://dbc-6e44e93c-4e29.cloud.databricks.com

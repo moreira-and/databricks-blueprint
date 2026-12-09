@@ -26,3 +26,29 @@ jobs:
       - run: uv run ruff check src jobs tests
       - run: uv run mypy src jobs tests
       - run: uv run pytest
+      - name: Scan tracked configuration for secrets
+        run: |
+          ! git grep -E 'dapi[[:alnum:]_-]{20,}|^[[:space:]]*(token|password)[[:space:]]*[:=]' -- '*.yml' '*.yaml' '*.json'
+      - name: Validate local Bundle schema without credentials
+        run: databricks bundle schema > /dev/null
+      - name: Validate authenticated development target
+        if: ${{ secrets.DATABRICKS_HOST != '' && secrets.DATABRICKS_TOKEN != '' }}
+        env:
+          DATABRICKS_HOST: ${{ secrets.DATABRICKS_HOST }}
+          DATABRICKS_TOKEN: ${{ secrets.DATABRICKS_TOKEN }}
+        run: databricks bundle validate -t dev
+
+  promotion-readiness:
+    runs-on: ubuntu-latest
+    environment: production
+    needs: checks
+    if: github.event_name == 'pull_request' || github.ref == 'refs/heads/main'
+    steps:
+      - uses: actions/checkout@v4.2.2
+      - name: Record promotion evidence
+        run: |
+          echo "source_revision=${GITHUB_SHA}" >> "$GITHUB_STEP_SUMMARY"
+          echo "artifact=commit-${GITHUB_SHA}" >> "$GITHUB_STEP_SUMMARY"
+          echo "validation_result=checks-job-required" >> "$GITHUB_STEP_SUMMARY"
+          echo "validated_at=$(date -u +%FT%TZ)" >> "$GITHUB_STEP_SUMMARY"
+          echo "rollback_version=previous-approved-commit" >> "$GITHUB_STEP_SUMMARY"

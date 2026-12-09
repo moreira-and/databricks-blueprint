@@ -26,3 +26,9 @@ Consulte [visão do produto](docs/architecture/visao-do-produto.md),
 [decisões](docs/architecture/decisoes.md),
 [desenvolvimento](docs/desenvolvimento.md),
 [deploy](docs/deploy/databricks.md) e [roteiro](docs/plano-de-specs.md).
+
+Para reutilizar a fundação, consulte o
+[quickstart](docs/development/quickstart.md), o
+[catálogo de resources](docs/development/resource-catalog.md), a
+[matriz de targets](docs/development/targets.md) e o
+[fluxo de promoção](docs/development/promotion.md).

@@ -27,10 +27,29 @@
 7. **Entrega incremental.** Uma branch por spec, tarefas verificáveis,
    commits por tarefa validada e PR revisado. README e docs acompanham o
    comportamento implementado.
+8. **Blueprint reutilizável e agnóstico ao domínio.** Estrutura, contratos de
+   pasta, checks e documentação devem poder ser reutilizados por qualquer
+   repositório que utilize Databricks Asset Bundles. Dependências específicas
+   do produto ficam isoladas de convenções compartilhadas.
+9. **Recursos declarativos, explícitos e coesos.** Bundle é a fonte da verdade
+   para apps, jobs, pipelines, alertas, dashboards, pages, agentes e demais
+   recursos suportados. Resources são separados por tipo e cada arquivo possui
+   uma finalidade identificável, dependências, ownership e permissões claras.
+   Configuração manual é exceção documentada.
+10. **Dados incrementais prontos para produção.** Pipelines incrementais usam
+    processamento declarativo e CDC desde o desenvolvimento, com chaves de
+    mudança, ordenação, expectativas de qualidade, idempotência,
+    reprocessamento e otimizações adequadas ao perfil dos dados. Exceções batch
+    ou imperativas exigem justificativa e critério de revisão.
+11. **Promoção segura e reproduzível.** Targets de desenvolvimento,
+    homologação e produção ficam declarados e isolados. O mesmo artefato
+    validado é promovido entre ambientes; testes, validação do Bundle, políticas
+    de segurança e verificações de permissões precedem o deploy. Produção exige
+    aprovação, evidência de implantação e rollback documentado.
 
 ## Governança
 
 Toda spec e PR devem demonstrar conformidade com estes princípios. Alterações
 à constituição exigem revisão, justificativa e atualização das specs afetadas.
 
-**Versão**: 1.0.0 | **Ratificada**: 2026-12-08 | **Alterada**: 2026-12-08
+**Versão**: 1.1.0 | **Ratificada**: 2026-12-08 | **Alterada**: 2026-12-09

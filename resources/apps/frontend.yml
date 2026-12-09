@@ -3,4 +3,7 @@ resources:
     frontend:
       name: blueprint-frontend
       description: Fundação Streamlit do databricks-blueprint
-      source_code_path: ../
+      source_code_path: ../../
+      permissions:
+        - level: CAN_MANAGE
+          group_name: ${var.admin_group}
