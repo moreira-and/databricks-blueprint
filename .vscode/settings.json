@@ -1,0 +1,3 @@
+{
+  "databricks.overrideDatabricksCLIPath": "/home/codespace/.local/bin/databricks"
+}

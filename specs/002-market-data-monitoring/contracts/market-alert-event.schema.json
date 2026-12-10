@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "market-alert-event.schema.json",
+  "title": "Validated market breakout event",
+  "type": "object",
+  "required": [
+    "event_id",
+    "alert_id",
+    "evaluation_id",
+    "symbol",
+    "interval",
+    "candle_end_utc",
+    "direction",
+    "close",
+    "band_value",
+    "magnitude_percent",
+    "rules_version"
+  ],
+  "properties": {
+    "event_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "alert_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "evaluation_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "job_run_id": {
+      "type": ["string", "null"]
+    },
+    "symbol": {
+      "type": "string",
+      "pattern": "^[A-Z0-9]+\\.SA$"
+    },
+    "interval": {
+      "const": "5min"
+    },
+    "candle_end_utc": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "direction": {
+      "enum": ["UPPER", "LOWER"]
+    },
+    "close": {
+      "type": "number",
+      "minimum": 0
+    },
+    "band_value": {
+      "type": "number"
+    },
+    "magnitude_percent": {
+      "type": ["number", "null"],
+      "minimum": 0
+    },
+    "magnitude_unavailable_reason": {
+      "type": ["string", "null"]
+    },
+    "rules_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "indicator_reference": {
+      "type": "string",
+      "minLength": 1
+    },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": false
+}
